@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bowl Hour — Order Online</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #C0392B;
+    --red-dark: #922B21;
+    --red-light: #FADBD8;
+    --warm: #F5F0E8;
+    --ink: #1A1209;
+    --ink-mid: #3D2B1F;
+    --ink-soft: #7A6659;
+    --cream: #FDF8F0;
+    --gold: #C9933A;
+    --gold-light: #F7E9CC;
+    --border: rgba(58,30,10,0.12);
+    --shadow: 0 4px 32px rgba(26,18,9,0.10);
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  .hero-logo {
+    display: flex; flex-direction: column; align-items: center;
+    margin-bottom: 2rem;
+  }
+
+  .hero-logo-ring {
+    width: 110px; height: 110px;
+    border-radius: 50%;
+    background: rgba(201,147,58,0.12);
+    border: 2px solid rgba(201,147,58,0.35);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1rem;
+    position: relative;
+    animation: logoFloat 4s ease-in-out infinite;
+  }
+
+  @keyframes logoFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  .hero-logo-wordmark {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 0.8rem; font-weight: 400;
+    letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--gold); opacity: 0.8;
+    margin-top: 2px;
+  }
+
+  /* NAV */
+  .nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--ink);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; height: 64px;
+    border-bottom: 2px solid var(--red);
+  }
+
+  .nav-logo {
+    font-family: 'Noto Serif JP', serif;
+    font-weight: 900; font-size: 1.4rem;
+    color: #fff; letter-spacing: 0.04em;
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .nav-logo .mark {
+    width: 40px; height: 40px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .nav-right {
+    display: flex; align-items: center; gap: 1rem;
+  }
+
+  .cart-btn {
+    background: var(--red);
+    color: #fff; border: none; cursor: pointer;
+    padding: 8px 20px; border-radius: 40px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; font-weight: 600;
+    display: flex; align-items: center; gap: 8px;
+    transition: background 0.2s;
+  }
+
+  .cart-btn:hover { background: var(--red-dark); }
+
+  .cart-count {
+    background: var(--gold);
+    color: var(--ink);
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; font-weight: 700;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--ink);
+    color: #fff;
+    padding: 4rem 2rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: var(--red);
+    color: #fff;
+    font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 4px 14px; border-radius: 40px;
+    margin-bottom: 1rem;
+  }
+
+  .hero h1 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 0.75rem;
+  }
+
+  .hero h1 span { color: var(--gold); }
+
+  .hero p {
+    color: rgba(255,255,255,0.6);
+    font-size: 1.05rem; max-width: 480px; margin: 0 auto;
+  }
+
+  .hero-stats {
+    display: flex; justify-content: center; gap: 3rem;
+    margin-top: 2.5rem;
+  }
+
+  .hero-stat span {
+    display: block;
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1.8rem; font-weight: 700; color: var(--gold);
+  }
+
+  .hero-stat p {
+    font-size: 0.78rem; color: rgba(255,255,255,0.45);
+    letter-spacing: 0.06em; text-transform: uppercase;
+  }
+
+  /* MAIN LAYOUT */
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 0;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    align-items: start;
+  }
+
+  .menu-section { padding-right: 2rem; }
+
+  .category-tabs {
+    display: flex; gap: 0.5rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .tab {
+    padding: 8px 20px; border-radius: 40px;
+    border: 1.5px solid var(--border);
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem; font-weight: 500;
+    color: var(--ink-soft); cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .tab:hover { border-color: var(--red); color: var(--red); }
+  .tab.active { background: var(--red); color: #fff; border-color: var(--red); }
+
+  .section-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1.5rem; font-weight: 700;
+    color: var(--ink); margin-bottom: 1.25rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .section-title::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+
+  /* MENU CARDS */
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .menu-card {
+    background: #fff;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .menu-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+  }
+
+  .menu-card-img {
+    width: 100%; height: 170px;
+    position: relative;
+    overflow: hidden;
+    background: var(--warm);
+  }
+
+  .menu-card-img img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+
+  .menu-card:hover .menu-card-img img {
+    transform: scale(1.06);
+  }
+
+  /* fallback when img fails */
+  .menu-card-img .img-fallback {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3.5rem;
+  }
+
+  .spicy-badge {
+    position: absolute; top: 10px; right: 10px;
+    background: var(--red); color: #fff;
+    font-size: 0.7rem; font-weight: 700;
+    padding: 3px 10px; border-radius: 40px;
+    letter-spacing: 0.05em; z-index: 2;
+  }
+
+  .popular-badge {
+    position: absolute; top: 10px; left: 10px;
+    background: var(--gold); color: var(--ink);
+    font-size: 0.7rem; font-weight: 700;
+    padding: 3px 10px; border-radius: 40px;
+    letter-spacing: 0.05em; z-index: 2;
+  }
+
+  .menu-card-body { padding: 1rem 1.1rem 1rem; }
+
+  .menu-card-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1rem; font-weight: 700;
+    color: var(--ink); margin-bottom: 4px;
+  }
+
+  .menu-card-desc {
+    font-size: 0.8rem; color: var(--ink-soft);
+    line-height: 1.5; margin-bottom: 0.85rem;
+  }
+
+  .menu-card-footer {
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  .price { font-weight: 700; font-size: 1.1rem; color: var(--ink); }
+  .price span { font-size: 0.75rem; color: var(--ink-soft); font-weight: 400; }
+
+  .add-btn {
+    background: var(--ink);
+    color: #fff; border: none; cursor: pointer;
+    width: 34px; height: 34px; border-radius: 50%;
+    font-size: 1.3rem; line-height: 1;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s, transform 0.15s;
+    flex-shrink: 0;
+  }
+
+  .add-btn:hover { background: var(--red); transform: scale(1.1); }
+  .add-btn.added { background: var(--red); }
+
+  /* CART PANEL */
+  .cart-panel {
+    background: #fff;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    position: sticky; top: 80px;
+    overflow: hidden;
+  }
+
+  .cart-header {
+    background: var(--ink);
+    padding: 1.2rem 1.4rem;
+    color: #fff;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  .cart-header h3 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1.1rem; font-weight: 700;
+  }
+
+  .cart-items {
+    padding: 0.75rem 0;
+    max-height: 340px;
+    overflow-y: auto;
+  }
+
+  .cart-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 1.4rem;
+    border-bottom: 1px solid var(--border);
+    animation: slideIn 0.25s ease;
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(10px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .cart-item:last-child { border-bottom: none; }
+
+  .cart-item-thumb {
+    width: 42px; height: 42px;
+    border-radius: 10px;
+    overflow: hidden;
+    flex-shrink: 0;
+    background: var(--warm);
+  }
+
+  .cart-item-thumb img {
+    width: 100%; height: 100%; object-fit: cover;
+  }
+
+  .cart-item-thumb .thumb-emoji {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+  }
+
+  .cart-item-info { flex: 1; min-width: 0; }
+
+  .cart-item-name {
+    font-size: 0.85rem; font-weight: 600;
+    color: var(--ink); white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis;
+  }
+
+  .cart-item-price { font-size: 0.78rem; color: var(--ink-soft); }
+
+  .qty-ctrl { display: flex; align-items: center; gap: 6px; }
+
+  .qty-btn {
+    background: var(--warm); border: none; cursor: pointer;
+    width: 24px; height: 24px; border-radius: 50%;
+    font-size: 1rem; color: var(--ink);
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.15s; font-weight: 600;
+  }
+
+  .qty-btn:hover { background: var(--red); color: #fff; }
+
+  .qty-num {
+    font-size: 0.88rem; font-weight: 700;
+    min-width: 16px; text-align: center;
+  }
+
+  .cart-empty {
+    text-align: center; padding: 3rem 1rem;
+    color: var(--ink-soft); font-size: 0.9rem;
+  }
+
+  .cart-empty .empty-icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+
+  .cart-summary {
+    padding: 1rem 1.4rem 1.4rem;
+    border-top: 1px solid var(--border);
+    background: var(--warm);
+  }
+
+  .summary-row {
+    display: flex; justify-content: space-between;
+    font-size: 0.85rem; color: var(--ink-soft);
+    margin-bottom: 6px;
+  }
+
+  .summary-row.total {
+    font-size: 1.05rem; font-weight: 700;
+    color: var(--ink); margin-top: 10px; padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+
+  .info-section {
+    padding: 1rem 1.4rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .info-section h4 {
+    font-size: 0.82rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--ink-soft); margin-bottom: 0.75rem;
+  }
+
+  .form-group { margin-bottom: 0.6rem; }
+
+  .form-input {
+    width: 100%; padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem; color: var(--ink);
+    background: #fff;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+
+  .form-input:focus { border-color: var(--red); }
+  .form-input::placeholder { color: var(--ink-soft); }
+
+  .order-type-btns { display: flex; gap: 0.5rem; margin-bottom: 0.75rem; }
+
+  .order-type-btn {
+    flex: 1; padding: 8px 6px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px; background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem; font-weight: 500;
+    color: var(--ink-soft); cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .order-type-btn.active {
+    background: var(--red-light);
+    border-color: var(--red); color: var(--red); font-weight: 600;
+  }
+
+  .checkout-btn {
+    width: 100%; background: var(--red);
+    color: #fff; border: none; cursor: pointer;
+    padding: 14px; border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem; font-weight: 700;
+    margin-top: 1rem;
+    transition: background 0.2s, transform 0.15s;
+    letter-spacing: 0.02em;
+  }
+
+  .checkout-btn:hover { background: var(--red-dark); transform: scale(0.99); }
+  .checkout-btn:disabled { background: #ccc; cursor: not-allowed; transform: none; }
+
+  .toast {
+    position: fixed; bottom: 2rem; left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--ink); color: #fff;
+    padding: 12px 24px; border-radius: 40px;
+    font-size: 0.9rem; font-weight: 500;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 999; white-space: nowrap;
+  }
+
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(26,18,9,0.7);
+    z-index: 500; display: none;
+    align-items: center; justify-content: center;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: #fff; border-radius: 20px;
+    padding: 2.5rem; max-width: 420px; width: 90%;
+    text-align: center;
+    animation: modalPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes modalPop {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .modal-icon { font-size: 3.5rem; margin-bottom: 1rem; }
+
+  .modal h2 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1.6rem; font-weight: 900;
+    color: var(--ink); margin-bottom: 0.5rem;
+  }
+
+  .modal p {
+    color: var(--ink-soft); font-size: 0.95rem;
+    line-height: 1.6; margin-bottom: 1.5rem;
+  }
+
+  .modal-order-num {
+    background: var(--warm); border-radius: 10px;
+    padding: 1rem; margin-bottom: 1.5rem;
+  }
+
+  .modal-order-num span {
+    display: block; font-size: 0.75rem;
+    color: var(--ink-soft); text-transform: uppercase;
+    letter-spacing: 0.1em; margin-bottom: 4px;
+  }
+
+  .modal-order-num strong {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1.8rem; color: var(--red);
+    font-weight: 900; letter-spacing: 0.05em;
+  }
+
+  .modal-close {
+    background: var(--ink); color: #fff; border: none;
+    padding: 12px 36px; border-radius: 40px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem; font-weight: 600;
+    cursor: pointer; transition: background 0.2s;
+  }
+
+  .modal-close:hover { background: var(--red); }
+
+  .mobile-cart-bar {
+    display: none;
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: var(--ink); color: #fff;
+    padding: 1rem 1.5rem;
+    align-items: center; justify-content: space-between;
+    z-index: 200;
+  }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; padding: 1.5rem 1rem; }
+    .menu-section { padding-right: 0; }
+    .cart-panel {
+      display: none; position: fixed; bottom: 64px; left: 0; right: 0;
+      top: auto; max-height: 60vh; overflow-y: auto;
+      border-radius: 20px 20px 0 0; z-index: 200;
+    }
+    .cart-panel.mobile-open { display: block; }
+    .mobile-cart-bar { display: flex; }
+    body { padding-bottom: 80px; }
+    .hero-stats { gap: 1.5rem; }
+  }
+
+  @keyframes ripple {
+    from { transform: scale(0); opacity: 0.4; }
+    to { transform: scale(4); opacity: 0; }
+  }
+
+  .btn-ripple { position: relative; overflow: hidden; }
+
+  .btn-ripple::after {
+    content: ''; position: absolute;
+    width: 10px; height: 10px;
+    background: rgba(255,255,255,0.5);
+    border-radius: 50%; top: 50%; left: 50%;
+    transform: scale(0); transform-origin: center;
+  }
+
+  .btn-ripple.pulse::after { animation: ripple 0.5s ease-out forwards; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo">
+    <div class="mark">
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="20" fill="#C0392B"/>
+        <ellipse cx="20" cy="25" rx="11" ry="4" fill="rgba(255,255,255,0.15)"/>
+        <path d="M9 20 Q9 30 20 30 Q31 30 31 20 Z" fill="white" opacity="0.9"/>
+        <path d="M14 16 Q15 13 14 10" stroke="#C9933A" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M20 15 Q21 11 20 8" stroke="#C9933A" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M26 16 Q27 13 26 10" stroke="#C9933A" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M14 24 Q17 21 20 24 Q23 27 26 24" stroke="#C0392B" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+        <circle cx="22" cy="23" r="2.5" fill="#C9933A" opacity="0.85"/>
+        <circle cx="22" cy="23" r="1.3" fill="white" opacity="0.9"/>
+      </svg>
+    </div>
+    Bowl Hour
+  </div>
+  <div class="nav-right">
+    <span style="color:rgba(255,255,255,0.5); font-size:0.85rem;">Open until 10pm</span>
+    <button class="cart-btn" onclick="toggleMobileCart()">
+      🛒 Cart
+      <span class="cart-count" id="nav-count">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-logo">
+    <div class="hero-logo-ring">
+      <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="40" cy="40" r="38" stroke="#C9933A" stroke-width="0.8" stroke-dasharray="3 6" opacity="0.5"/>
+        <path d="M14 38 Q14 60 40 60 Q66 60 66 38 Z" fill="white" opacity="0.92"/>
+        <ellipse cx="40" cy="38" rx="26" ry="6" fill="white" opacity="0.75"/>
+        <ellipse cx="40" cy="38" rx="22" ry="4.5" fill="#FDF3E3" opacity="0.9"/>
+        <path d="M22 46 Q28 41 34 46 Q40 51 46 46 Q52 41 58 46" stroke="#C9933A" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+        <path d="M26 51 Q31 47 36 51 Q41 55 46 51 Q50 47 54 51" stroke="#C9933A" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.5"/>
+        <circle cx="44" cy="44" r="5.5" fill="#C9933A" opacity="0.9"/>
+        <circle cx="44" cy="44" r="3" fill="#FFF3CD"/>
+        <rect x="26" y="42" width="6" height="10" rx="1" fill="#2C4A2E" opacity="0.85"/>
+        <line x1="48" y1="22" x2="56" y2="38" stroke="#8B5E3C" stroke-width="2" stroke-linecap="round"/>
+        <line x1="52" y1="20" x2="60" y2="36" stroke="#8B5E3C" stroke-width="2" stroke-linecap="round"/>
+        <path d="M28 34 Q30 28 28 22" stroke="#C9933A" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.7"/>
+        <path d="M36 32 Q38 25 36 18" stroke="#C9933A" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.7"/>
+        <path d="M44 34 Q46 28 44 22" stroke="#C9933A" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.7"/>
+      </svg>
+    </div>
+    <div class="hero-logo-wordmark">Est. 2026 · Authentic Japanese</div>
+  </div>
+
+  <div class="hero-tag">🍥 Order Online</div>
+  <h1>Ramen, Crafted<br>with <span>Soul & Fire</span></h1>
+  <p>Rich broths simmered 18+ hours. Fresh noodles pulled daily. Pick your bowl, customize it, and we'll have it ready.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><span>18h</span><p>Broth Simmer</p></div>
+    <div class="hero-stat"><span>12+</span><p>Bowl Styles</p></div>
+    <div class="hero-stat"><span>25m</span><p>Avg Wait</p></div>
+  </div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="layout">
+  <div class="menu-section">
+    <div class="category-tabs">
+      <button class="tab active" onclick="filterCategory('all', this)">All Items</button>
+      <button class="tab" onclick="filterCategory('ramen', this)">🍜 Ramen</button>
+      <button class="tab" onclick="filterCategory('sides', this)">🥢 Sides</button>
+      <button class="tab" onclick="filterCategory('drinks', this)">🍵 Drinks</button>
+      <button class="tab" onclick="filterCategory('extras', this)">➕ Add-ons</button>
+    </div>
+
+    <div class="menu-category" data-cat="ramen">
+      <h2 class="section-title">Signature Ramen Bowls</h2>
+      <div class="menu-grid" id="ramen-grid"></div>
+    </div>
+
+    <div class="menu-category" data-cat="sides">
+      <h2 class="section-title">Sides & Snacks</h2>
+      <div class="menu-grid" id="sides-grid"></div>
+    </div>
+
+    <div class="menu-category" data-cat="drinks">
+      <h2 class="section-title">Drinks</h2>
+      <div class="menu-grid" id="drinks-grid"></div>
+    </div>
+
+    <div class="menu-category" data-cat="extras">
+      <h2 class="section-title">Add-on Toppings</h2>
+      <div class="menu-grid" id="extras-grid"></div>
+    </div>
+  </div>
+
+  <!-- CART -->
+  <div class="cart-panel" id="cart-panel">
+    <div class="cart-header">
+      <h3>🛒 Your Order</h3>
+      <span style="font-size:0.8rem; color:rgba(255,255,255,0.5);" id="cart-item-count">0 items</span>
+    </div>
+
+    <div class="info-section">
+      <h4>Order Type</h4>
+      <div class="order-type-btns">
+        <button class="order-type-btn active" onclick="setOrderType('dine-in', this)">🪑 Dine In</button>
+        <button class="order-type-btn" onclick="setOrderType('takeout', this)">🥡 Takeout</button>
+        <button class="order-type-btn" onclick="setOrderType('delivery', this)">🛵 Delivery</button>
+      </div>
+      <input class="form-input" type="text" id="customer-name" placeholder="Your name" />
+      <div class="form-group" id="delivery-addr" style="display:none; margin-top:0.5rem;">
+        <input class="form-input" type="text" id="address-input" placeholder="Delivery address" />
+      </div>
+      <div class="form-group" style="margin-top:0.5rem;">
+        <input class="form-input" type="text" id="notes-input" placeholder="Special instructions (optional)" />
+      </div>
+    </div>
+
+    <div class="cart-items" id="cart-items">
+      <div class="cart-empty">
+        <div class="empty-icon">🍥</div>
+        <p>Your cart is empty.<br>Pick a bowl to get started!</p>
+      </div>
+    </div>
+
+    <div class="cart-summary" id="cart-summary" style="display:none;">
+      <div class="summary-row"><span>Subtotal</span><span id="subtotal">₱0.00</span></div>
+      <div class="summary-row" id="delivery-fee-row" style="display:none;"><span>Delivery fee</span><span>₱50.00</span></div>
+      <div class="summary-row"><span>Tax (12%)</span><span id="tax-amt">₱0.00</span></div>
+      <div class="summary-row total"><span>Total</span><span id="total-amt">₱0.00</span></div>
+      <button class="checkout-btn btn-ripple" id="checkout-btn" onclick="placeOrder()">Place Order →</button>
+    </div>
+  </div>
+</div>
+
+<!-- MOBILE CART BAR -->
+<div class="mobile-cart-bar" onclick="toggleMobileCart()">
+  <span style="font-weight:600;">View Order (<span id="mob-count">0</span> items)</span>
+  <span style="color:var(--gold); font-weight:700;" id="mob-total">₱0.00</span>
+</div>
+
+<div class="toast" id="toast">Item added!</div>
+
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-icon">🎉</div>
+    <h2>Order Placed!</h2>
+    <p>Your ramen is being prepared with love. We'll have it ready shortly.</p>
+    <div class="modal-order-num">
+      <span>Order Number</span>
+      <strong id="order-number">#TK-001</strong>
+    </div>
+    <p id="order-eta" style="font-size:0.85rem; margin-bottom:1.5rem;"></p>
+    <button class="modal-close" onclick="closeModal()">Back to Menu</button>
+  </div>
+</div>
+
+<script>
+// Unsplash images — free to use, no hotlink restrictions via source.unsplash.com
+const MENU = {
+  ramen: [
+    {
+      id: 'r1', name: 'Tonkotsu Classic', price: 285,
+      img: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=600&q=80&fit=crop',
+      fallback: '🍜',
+      desc: 'Rich 18-hour pork bone broth, chashu pork, soft egg, nori, green onion',
+      spicy: false, popular: true
+    },
+    {
+      id: 'r2', name: 'Spicy Miso Tan', price: 295,
+      img: 'https://images.unsplash.com/photo-1591814468924-caf88d1232e1?w=600&q=80&fit=crop',
+      fallback: '🌶️',
+      desc: 'Bold red miso base with chili oil, ground pork, corn, bamboo shoots',
+      spicy: true, popular: false
+    },
+    {
+      id: 'r3', name: 'Shoyu Shio', price: 265,
+      img: 'https://images.unsplash.com/photo-1557872943-16a5ac26437e?w=600&q=80&fit=crop',
+      fallback: '🍥',
+      desc: 'Clear soy-salt broth, tender chicken chashu, yuzu zest, menma',
+      spicy: false, popular: false
+    },
+    {
+      id: 'r4', name: 'Black Garlic Mayu', price: 310,
+      img: 'https://images.unsplash.com/photo-1626804475297-41608ea09aeb?w=600&q=80&fit=crop',
+      fallback: '🖤',
+      desc: 'Tonkotsu base topped with black garlic oil, roasted sesame, thick chashu',
+      spicy: false, popular: true
+    },
+    {
+      id: 'r5', name: 'Veggie Mushroom', price: 250,
+      img: 'https://images.unsplash.com/photo-1617093727343-374698b1b08d?w=600&q=80&fit=crop',
+      fallback: '🍄',
+      desc: 'Kombu-shiitake broth, tofu, king oyster mushrooms, bok choy, sesame',
+      spicy: false, popular: false
+    },
+    {
+      id: 'r6', name: 'Tantanmen Fire', price: 305,
+      img: 'https://images.unsplash.com/photo-1623341214825-9f4f963727da?w=600&q=80&fit=crop',
+      fallback: '🔥',
+      desc: 'Sesame-chili broth, spicy ground pork, bok choy, chili threads',
+      spicy: true, popular: true
+    },
+  ],
+  sides: [
+    {
+      id: 's1', name: 'Gyoza (6 pcs)', price: 145,
+      img: 'https://images.unsplash.com/photo-1496116218417-1a781b1c416c?w=600&q=80&fit=crop',
+      fallback: '🥟',
+      desc: 'Pan-fried pork & cabbage dumplings with ponzu dipping sauce',
+      spicy: false, popular: true
+    },
+    {
+      id: 's2', name: 'Takoyaki (8 pcs)', price: 165,
+      img: 'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=600&q=80&fit=crop',
+      fallback: '🐙',
+      desc: 'Octopus balls with bonito, mayo, okonomiyaki sauce',
+      spicy: false, popular: false
+    },
+    {
+      id: 's3', name: 'Karaage Chicken', price: 185,
+      img: 'https://images.unsplash.com/photo-1562802378-063ec186a863?w=600&q=80&fit=crop',
+      fallback: '🍗',
+      desc: 'Japanese fried chicken, crispy outside, juicy inside, with kewpie',
+      spicy: false, popular: true
+    },
+    {
+      id: 's4', name: 'Edamame', price: 85,
+      img: 'https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?w=600&q=80&fit=crop',
+      fallback: '🫛',
+      desc: 'Lightly salted, steamed young soybeans',
+      spicy: false, popular: false
+    },
+    {
+      id: 's5', name: 'Steamed Rice', price: 45,
+      img: 'https://images.unsplash.com/photo-1516684732162-798a0062be99?w=600&q=80&fit=crop',
+      fallback: '🍚',
+      desc: 'Steamed Japanese short-grain white rice',
+      spicy: false, popular: false
+    },
+  ],
+  drinks: [
+    {
+      id: 'd1', name: 'Matcha Latte', price: 125,
+      img: 'https://images.unsplash.com/photo-1536256263959-770b48d82b0a?w=600&q=80&fit=crop',
+      fallback: '🍵',
+      desc: 'Ceremonial-grade matcha with steamed oat milk',
+      spicy: false, popular: true
+    },
+    {
+      id: 'd2', name: 'Yuzu Lemonade', price: 110,
+      img: 'https://images.unsplash.com/photo-1621263764928-df1444c5e859?w=600&q=80&fit=crop',
+      fallback: '🍋',
+      desc: 'Freshly squeezed lemon with yuzu syrup, sparkling water',
+      spicy: false, popular: false
+    },
+    {
+      id: 'd3', name: 'Iced Hojicha', price: 115,
+      img: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600&q=80&fit=crop',
+      fallback: '🧋',
+      desc: 'Roasted green tea over ice, lightly sweet',
+      spicy: false, popular: false
+    },
+    {
+      id: 'd4', name: 'Ramune Soda', price: 95,
+      img: 'https://images.unsplash.com/photo-1527661591475-527312dd65f5?w=600&q=80&fit=crop',
+      fallback: '🫧',
+      desc: 'Classic Japanese marble soda — original or strawberry',
+      spicy: false, popular: false
+    },
+    {
+      id: 'd5', name: 'Barley Tea', price: 65,
+      img: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=600&q=80&fit=crop',
+      fallback: '☕',
+      desc: 'Chilled mugicha, complements ramen perfectly',
+      spicy: false, popular: false
+    },
+  ],
+  extras: [
+    {
+      id: 'e1', name: 'Extra Chashu', price: 65,
+      img: 'https://images.unsplash.com/photo-1547592180-85f173990554?w=600&q=80&fit=crop',
+      fallback: '🥩',
+      desc: '3 slices of slow-braised pork belly',
+      spicy: false, popular: false
+    },
+    {
+      id: 'e2', name: 'Soft Boiled Egg', price: 45,
+      img: 'https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=600&q=80&fit=crop',
+      fallback: '🥚',
+      desc: 'Soy-marinated ajitsuke tamago',
+      spicy: false, popular: true
+    },
+    {
+      id: 'e3', name: 'Extra Noodles', price: 35,
+      img: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?w=600&q=80&fit=crop',
+      fallback: '🍝',
+      desc: 'Additional serving of fresh ramen noodles',
+      spicy: false, popular: false
+    },
+    {
+      id: 'e4', name: 'Bamboo Shoots', price: 40,
+      img: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600&q=80&fit=crop',
+      fallback: '🎋',
+      desc: 'Seasoned menma, adds texture and umami',
+      spicy: false, popular: false
+    },
+    {
+      id: 'e5', name: 'Spicy Chili Oil', price: 30,
+      img: 'https://images.unsplash.com/photo-1596097635121-14b63b7a0c19?w=600&q=80&fit=crop',
+      fallback: '🌶️',
+      desc: 'Housemade chili oil drizzle',
+      spicy: true, popular: false
+    },
+    {
+      id: 'e6', name: 'Nori (3 sheets)', price: 30,
+      img: 'https://images.unsplash.com/photo-1617196034183-421b4040ed20?w=600&q=80&fit=crop',
+      fallback: '🟫',
+      desc: 'Crispy dried seaweed',
+      spicy: false, popular: false
+    },
+  ]
+};
+
+let cart = {};
+let orderType = 'dine-in';
+let orderCounter = Math.floor(Math.random() * 50) + 100;
+
+function renderMenuCategory(category, gridId) {
+  const grid = document.getElementById(gridId);
+  grid.innerHTML = MENU[category].map(item => `
+    <div class="menu-card" id="card-${item.id}">
+      <div class="menu-card-img">
+        <img
+          src="${item.img}"
+          alt="${item.name}"
+          loading="lazy"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        />
+        <div class="img-fallback" style="display:none;">${item.fallback}</div>
+        ${item.spicy ? '<span class="spicy-badge">🌶️ Spicy</span>' : ''}
+        ${item.popular ? '<span class="popular-badge">⭐ Popular</span>' : ''}
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-title">${item.name}</div>
+        <div class="menu-card-desc">${item.desc}</div>
+        <div class="menu-card-footer">
+          <div class="price">₱${item.price} <span>/ serving</span></div>
+          <button class="add-btn btn-ripple" onclick="addToCart('${item.id}', '${category}', this)" id="btn-${item.id}" aria-label="Add ${item.name}">+</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function getBg(cat) {
+  const bgs = { ramen: '#FFF3E0', sides: '#F3E5F5', drinks: '#E8F5E9', extras: '#FFF8E1' };
+  return bgs[cat] || '#F5F0E8';
+}
+
+function addToCart(id, category, btn) {
+  const item = MENU[category].find(i => i.id === id);
+  if (!item) return;
+
+  if (cart[id]) {
+    cart[id].qty++;
+  } else {
+    cart[id] = { ...item, category, qty: 1 };
+  }
+
+  btn.classList.add('added');
+  btn.textContent = '✓';
+  setTimeout(() => { btn.textContent = '+'; btn.classList.remove('added'); }, 800);
+  btn.classList.remove('pulse');
+  void btn.offsetWidth;
+  btn.classList.add('pulse');
+
+  renderCart();
+  showToast(`${item.name} added!`);
+}
+
+function removeFromCart(id) {
+  if (!cart[id]) return;
+  cart[id].qty--;
+  if (cart[id].qty <= 0) delete cart[id];
+  renderCart();
+}
+
+function renderCart() {
+  const container = document.getElementById('cart-items');
+  const items = Object.values(cart);
+
+  const totalItems = items.reduce((s, i) => s + i.qty, 0);
+  document.getElementById('nav-count').textContent = totalItems;
+  document.getElementById('mob-count').textContent = totalItems;
+  document.getElementById('cart-item-count').textContent = `${totalItems} item${totalItems !== 1 ? 's' : ''}`;
+
+  if (items.length === 0) {
+    container.innerHTML = `<div class="cart-empty"><div class="empty-icon">🍥</div><p>Your cart is empty.<br>Pick a bowl to get started!</p></div>`;
+    document.getElementById('cart-summary').style.display = 'none';
+    document.getElementById('mob-total').textContent = '₱0.00';
+    return;
+  }
+
+  container.innerHTML = items.map(item => `
+    <div class="cart-item">
+      <div class="cart-item-thumb">
+        <img src="${item.img}" alt="${item.name}"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <div class="thumb-emoji" style="display:none;">${item.fallback}</div>
+      </div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-price">₱${(item.price * item.qty).toFixed(2)}</div>
+      </div>
+      <div class="qty-ctrl">
+        <button class="qty-btn" onclick="removeFromCart('${item.id}')">−</button>
+        <span class="qty-num">${item.qty}</span>
+        <button class="qty-btn" onclick="addToCart('${item.id}', '${item.category}', document.createElement('span'))">+</button>
+      </div>
+    </div>
+  `).join('');
+
+  const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);
+  const tax = subtotal * 0.12;
+  const delivery = orderType === 'delivery' ? 50 : 0;
+  const total = subtotal + tax + delivery;
+
+  document.getElementById('subtotal').textContent = `₱${subtotal.toFixed(2)}`;
+  document.getElementById('tax-amt').textContent = `₱${tax.toFixed(2)}`;
+  document.getElementById('total-amt').textContent = `₱${total.toFixed(2)}`;
+  document.getElementById('mob-total').textContent = `₱${total.toFixed(2)}`;
+  document.getElementById('delivery-fee-row').style.display = orderType === 'delivery' ? 'flex' : 'none';
+  document.getElementById('cart-summary').style.display = 'block';
+}
+
+function setOrderType(type, btn) {
+  orderType = type;
+  document.querySelectorAll('.order-type-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('delivery-addr').style.display = type === 'delivery' ? 'block' : 'none';
+  renderCart();
+}
+
+function filterCategory(cat, btn) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.menu-category').forEach(sec => {
+    sec.style.display = (cat === 'all' || sec.dataset.cat === cat) ? '' : 'none';
+  });
+}
+
+function placeOrder() {
+  const name = document.getElementById('customer-name').value.trim();
+  if (!name) { document.getElementById('customer-name').focus(); showToast('Please enter your name!'); return; }
+  if (Object.keys(cart).length === 0) { showToast('Your cart is empty!'); return; }
+
+  const btn = document.getElementById('checkout-btn');
+  btn.textContent = 'Placing order...';
+  btn.disabled = true;
+
+  setTimeout(() => {
+    orderCounter++;
+    document.getElementById('order-number').textContent = `#TK-${orderCounter}`;
+    const eta = orderType === 'delivery' ? '40–55 minutes' : '20–30 minutes';
+    document.getElementById('order-eta').textContent = `Estimated ${orderType === 'delivery' ? 'delivery' : 'wait'}: ${eta}`;
+    document.getElementById('modal').classList.add('open');
+  }, 1200);
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+  cart = {};
+  document.getElementById('customer-name').value = '';
+  document.getElementById('notes-input').value = '';
+  renderCart();
+  const btn = document.getElementById('checkout-btn');
+  btn.textContent = 'Place Order →';
+  btn.disabled = false;
+}
+
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => toast.classList.remove('show'), 2000);
+}
+
+function toggleMobileCart() {
+  document.getElementById('cart-panel').classList.toggle('mobile-open');
+}
+
+renderMenuCategory('ramen', 'ramen-grid');
+renderMenuCategory('sides', 'sides-grid');
+renderMenuCategory('drinks', 'drinks-grid');
+renderMenuCategory('extras', 'extras-grid');
+renderCart();
+</script>
+</body>
+</html>
