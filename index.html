@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bowl Hour — Order Online</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
 <style>
   :root {
     --red: #C0392B;
@@ -192,6 +193,8 @@
     color: var(--ink-soft); cursor: pointer;
     transition: all 0.2s;
   }
+
+  .tab i { font-size: 1rem; vertical-align: -2px; margin-right: 4px; }
 
   .tab:hover { border-color: var(--red); color: var(--red); }
   .tab.active { background: var(--red); color: #fff; border-color: var(--red); }
@@ -656,11 +659,11 @@
 <div class="layout">
   <div class="menu-section">
     <div class="category-tabs">
-      <button class="tab active" onclick="filterCategory('all', this)">All Items</button>
-      <button class="tab" onclick="filterCategory('ramen', this)">🍜 Ramen</button>
-      <button class="tab" onclick="filterCategory('sides', this)">🥢 Sides</button>
-      <button class="tab" onclick="filterCategory('drinks', this)">🍵 Drinks</button>
-      <button class="tab" onclick="filterCategory('extras', this)">➕ Add-ons</button>
+      <button class="tab active" onclick="filterCategory('all', this)"><i class='bx bx-grid-alt'></i> All Items</button>
+      <button class="tab" onclick="filterCategory('ramen', this)"><i class='bx bx-bowl-hot'></i> Ramen</button>
+      <button class="tab" onclick="filterCategory('sides', this)"><i class='bx bx-dish'></i> Sides</button>
+      <button class="tab" onclick="filterCategory('drinks', this)"><i class='bx bx-drink'></i> Drinks</button>
+      <button class="tab" onclick="filterCategory('extras', this)"><i class='bx bx-plus-circle'></i> Add-ons</button>
     </div>
 
     <div class="menu-category" data-cat="ramen">
@@ -896,20 +899,7 @@ const MENU = {
       desc: 'Seasoned menma, adds texture and umami',
       spicy: false, popular: false
     },
-    {
-      id: 'e5', name: 'Spicy Chili Oil', price: 30,
-      img: 'https://images.unsplash.com/photo-1596097635121-14b63b7a0c19?w=600&q=80&fit=crop',
-      fallback: '🌶️',
-      desc: 'Housemade chili oil drizzle',
-      spicy: true, popular: false
-    },
-    {
-      id: 'e6', name: 'Nori (3 sheets)', price: 30,
-      img: 'https://images.unsplash.com/photo-1617196034183-421b4040ed20?w=600&q=80&fit=crop',
-      fallback: '🟫',
-      desc: 'Crispy dried seaweed',
-      spicy: false, popular: false
-    },
+    
   ]
 };
 
